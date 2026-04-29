@@ -1,0 +1,10 @@
+🔐 What I Changed to Make It Secure
+
+❌ Old Code (Insecure)		✅ New Code (Secure)			Why
+<form method="get">		<form method="post">			Prevents credentials from showing in the URL
+JS code using			window.location.search			Removed	No need to read data from URL anymore
+
+
+Displaying the full URL	Removed	Sensitive info is not exposed, so we don’t display the URL
+
+Password visible in URL	Not possible					POST does not append to URL

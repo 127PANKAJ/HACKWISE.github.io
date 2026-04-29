@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Information Disclosure – Info | HACKWISE</title>
+  <style>
+    body {
+      background-color: #0f0f0f;
+      color: #e0e0e0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      margin: 0;
+      padding: 40px 20px;
+    }
+    h1 {
+      color: #00ff88;
+      text-align: center;
+    }
+    p {
+      line-height: 1.7;
+      max-width: 800px;
+      margin: 20px auto;
+    }
+    code {
+      background-color: #1a1a1a;
+      padding: 0px 8px;
+      word-spacing: 1;
+      color: #00e676;
+      font-family: monospace;
+    }
+    pre {
+      background-color: #1a1a1a;
+      padding: 20px;
+      border-radius: 5px;
+      max-width: 800px;
+      margin: 20px auto;
+      overflow-x: auto;
+    }
+    .button {
+      display: block;
+      background-color: #00e676;
+      color: #000;
+      text-align: center;
+      padding: 10px 20px;
+      font-size: 1em;
+      font-weight: bold;
+      border-radius: 5px;
+      margin: 30px auto;
+      width: 300px;
+      text-decoration: none;
+    }
+    .button:hover {
+      background-color: #00cc66;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Information Disclosure – Info</h1>
+
+  <p>
+    Information Disclosure occurs when a web application unintentionally reveals sensitive information to unauthorized users. This can include login credentials, internal paths, server details, stack traces, or debugging data.
+  </p>
+
+  <p>
+    Even small leaks can provide attackers with valuable clues about system architecture, software versions, or logic that can be exploited in later attacks.
+  </p>
+
+  <p><strong>🔍 Example from a login form:</strong></p>
+
+  <pre><code>&lt;form method="GET"&gt;
+  &lt;input type="text" name="username"&gt;
+  &lt;input type="password" name="password"&gt;
+  &lt;button&gt;Login&lt;/button&gt;
+&lt;/form&gt;
+
+&lt;script&gt;
+const params = new URLSearchParams(window.location.search);
+const user = params.get("username");
+const pass = params.get("password");
+
+if (user === "admin" &amp;&amp; pass === "securePass123") {
+  document.write("&lt;p&gt;✅ Welcome, admin!&lt;/p&gt;");
+} else {
+  document.write("&lt;p&gt;❌ Invalid username or password.&lt;/p&gt;");
+}
+&lt;/script&gt;
+</code></pre>
+
+  <p>
+    In this example, the login credentials are submitted via the <code>GET</code> method, exposing them in the URL. The logic is also handled entirely on the client side, allowing attackers to reverse-engineer or tamper with it.
+  </p>
+
+  <p><strong>🛑 Risks:</strong></p>
+  <ul style="max-width: 800px; margin: auto;">
+    <li>Credentials visible in browser history or server logs</li>
+    <li>Exposure of business logic to attackers</li>
+    <li>Increased risk of brute-force or replay attacks</li>
+    <li>Potential GDPR or compliance violations</li>
+  </ul>
+ 
+  <p>
+    Always avoid exposing sensitive data in URLs or client-side scripts, and validate inputs securely on the server.
+  </p>
+
+  <a href="IN_sol_lab.html" class="button">Go to Vulnerable Lab</a>
+
+  <p style="text-align:center;">
+    <a href="../index.html" style="color: #00ff88;">← Back to Vulnerabilities</a>
+  </p>
+
+</body>
+</html>

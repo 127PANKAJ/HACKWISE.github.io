@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>SQL Injection – Solved | HACKWISE</title>
+  <style>
+    body {
+      background-color: #0f0f0f;
+      color: #e0e0e0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      margin: 0;
+      padding: 40px 20px;
+    }
+    header {
+      background-color: #1a1a1a;
+      padding: 20px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 1.8em;
+      font-weight: bold;
+      color: #00ff88; /* green logo */
+    }
+    nav a {
+      color: #e0e0e0;
+      margin: 0 15px;
+      text-decoration: none;
+    }
+
+    nav a:hover {
+      color: #00ff88;
+    }
+    h1 {
+      color: #00ff88;
+      text-align: center;
+    }
+    p {
+      line-height: 1.7;
+      max-width: 800px;
+      margin: 20px auto;
+    }
+    code {
+      background-color: #1a1a1a;
+      padding: 0px 8px;
+      word-spacing: 1;
+      color: #00e676;
+      font-family: monospace;
+    }
+    pre {
+      background-color: #1a1a1a;
+      padding: 20px;
+      border-radius: 5px;
+      max-width: 800px;
+      margin: 20px auto;
+      overflow-x: auto;
+    }
+    .button {
+      display: block;
+      background-color: #00e676;
+      color: #000;
+      text-align: center;
+      padding: 10px 20px;
+      font-size: 1em;
+      font-weight: bold;
+      border-radius: 5px;
+      margin: 30px auto;
+      width: 300px; /* Adjust the width to match the text above */
+      text-decoration: none;
+    }
+    .button:hover {
+      background-color: #00cc66;
+    }
+  </style>
+</head>
+<body><header>
+  <div class="logo">HACKWISE</div>
+  <nav>
+    <a href="../index.html">Home</a>
+  </nav>
+</header>
+
+
+  <h1>SQL Injection – Solved</h1>
+
+  <p>
+    SQL Injection is a critical vulnerability that occurs when user input is improperly sanitized before being used in SQL queries. This can allow an attacker to manipulate the SQL logic, retrieve sensitive data, or even take control of the database.
+  </p>
+
+  <p>
+    <strong>Example of a vulnerable SQL query:</strong>
+  </p>
+
+  <pre><code>// Vulnerable Code
+$sql = "SELECT * FROM users WHERE username = '" . $_GET['user'] . "' AND password = '" . $_GET['pass'] . "'";
+</code></pre>
+
+  <p>
+    If an attacker inputs <code>' OR '1'='1</code>, the query becomes always true:
+  </p>
+
+  <pre><code>SELECT * FROM users WHERE username = '' OR '1'='1' AND password = '' OR '1'='1'</code></pre>
+
+  <p>
+    <strong>✅ Secure Solution Using Prepared Statements (PHP + MySQLi):</strong>
+  </p>
+
+  <pre><code>$stmt = $conn->prepare("SELECT * FROM users WHERE username = ? AND password = ?");
+ $stmt->bind_param("ss", $_GET['user'], $_GET['pass']);
+ $stmt->execute();
+ $result = $stmt->get_result();
+</code></pre>
+
+  <p>
+    This prevents any malicious SQL code from being executed by treating user input strictly as data.
+  </p>
+
+  <a href="sql_lab_sol.html" class="button">Go to Practice Lab</a>
+
+  <p style="text-align:center;">
+    <a href="../index.html" style="color: #00ff88;">← Back to Vulnerabilities</a>
+  </p>
+
+</body>
+</html>

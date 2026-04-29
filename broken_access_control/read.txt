@@ -1,0 +1,33 @@
+Normal User
+id: user
+pass: user123
+
+Admin User
+id: admin
+pass: admin123
+
+
+
+
+						the vulnerable version
+
+if (loggedInUser) {
+    document.getElementById("adminMessage").innerText =
+        "🔓 Access Granted: Welcome to the Admin Dashboard!";
+} else {
+    document.getElementById("adminMessage").innerText =
+        "🔒 Please log in first.";
+}
+
+
+
+						the fixed version
+
+if (loggedInUser === 'admin') {
+    document.getElementById('adminMessage').innerText = '🔐 You have successfully accessed the Admin Dashboard!';
+} else if (loggedInUser === 'user') {
+    document.getElementById('adminMessage').innerHTML = '<span style="color:red;">⛔ Access Denied: You are not an admin.</span>';
+} else {
+    document.getElementById('adminMessage').innerText = '🔒 Please log in first.';
+}
+

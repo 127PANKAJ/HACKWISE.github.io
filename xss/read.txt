@@ -1,0 +1,27 @@
+script for black screen
+
+<script>
+  let d = document.createElement('div');
+  d.style.position = 'fixed';
+  d.style.top = '0';
+  d.style.left = '0';
+  d.style.width = '100vw';
+  d.style.height = '100vh';
+  d.style.backgroundColor = 'black';
+  d.style.zIndex = '9999';
+  document.body.appendChild(d);
+</script>
+
+
+
+script for alert generation
+
+?name=<script>alert('XSS')</script>
+
+
+changed code 
+
+const safeOutput = document.getElementById('safe-output');
+            const codeElem = document.createElement('code');
+            codeElem.textContent = comment; // Escapes HTML
+            safeOutput.appendChild(codeElem);

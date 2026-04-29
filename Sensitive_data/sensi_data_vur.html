@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Sensitive Data Exposure – Unsolved | HACKWISE</title>
+  <style>
+    body {
+      background-color: #0f0f0f;
+      color: #e0e0e0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      margin: 0;
+      padding: 40px 20px;
+    }
+    header {
+      background-color: #1a1a1a;
+      padding: 20px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 1.8em;
+      font-weight: bold;
+      color: #00ff88;
+    }
+    nav a {
+      color: #e0e0e0;
+      margin: 0 15px;
+      text-decoration: none;
+    }
+
+    nav a:hover {
+      color: #00ff88;
+    }
+
+    h1 {
+      color: #ff4444;
+      text-align: center;
+    }
+
+    p {
+      line-height: 1.7;
+      max-width: 800px;
+      margin: 20px auto;
+    }
+
+    code {
+      background-color: #1a1a1a;
+      padding: 1px 6px;
+      color: #ff6b6b;
+      font-family: monospace;
+    }
+
+    pre {
+      background-color: #1a1a1a;
+      padding: 15px;
+      border-radius: 5px;
+      max-width: 800px;
+      margin: 20px auto;
+      overflow-x: auto;
+    }
+
+    .button {
+      display: block;
+      background-color: #ff4444;
+      color: #fff;
+      text-align: center;
+      padding: 10px 20px;
+      font-size: 1em;
+      font-weight: bold;
+      border-radius: 5px;
+      margin: 30px auto;
+      width: 250px;
+      text-decoration: none;
+    }
+
+    .button:hover {
+      background-color: #cc3333;
+    }
+
+    .links {
+      text-align: center;
+      margin-top: 30px;
+    }
+
+    .links a {
+      color: #cc3333;
+      text-decoration: none;
+      font-weight: bold;
+      margin: 0 15px;
+    }
+
+    .links a:hover {
+      color: #00cc66;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">HACKWISE</div>
+    <nav>
+      <a href="../index.html">Home</a>
+    </nav>
+  </header>
+
+  <h1>Sensitive Data Exposure – Unsolved</h1>
+
+  <p>
+    This page demonstrates a <strong>vulnerable implementation</strong> where sensitive information such as user passwords and credit card details are exposed without proper protection.
+  </p>
+
+  <p>
+    <strong>💥 Example of Vulnerable Code:</strong>
+  </p>
+
+  <pre><code>// Sending sensitive information over insecure HTTP
+fetch('http://example.com/api/getUserDetails', {
+  method: 'POST',
+  body: JSON.stringify({ username: 'admin', password: 'supersecret' })
+});</code></pre>
+
+  <p>
+    This code transmits sensitive user credentials over an unencrypted HTTP connection, allowing attackers to intercept and steal the information.
+  </p>
+
+  <p>
+    <strong>🚨 Why This Is Dangerous:</strong><br>
+    Without proper encryption and storage protection, attackers may:
+  </p>
+
+  <ul style="max-width: 800px; margin: 20px auto;">
+    <li>Steal user passwords or financial data</li>
+    <li>Impersonate users or perform identity theft</li>
+    <li>Violate data protection laws like GDPR or HIPAA</li>
+  </ul>
+
+  <p>
+    Your goal is to <strong>analyze and fix</strong> the vulnerability in the practice lab.
+  </p>
+
+  <a href="sensi_data_lab_vur.html" class="button">Go to Practice Lab</a>
+
+  <div class="links">
+    <a href="../index.html">← Back to Vulnerabilities</a>
+  </div>
+
+</body>
+</html>

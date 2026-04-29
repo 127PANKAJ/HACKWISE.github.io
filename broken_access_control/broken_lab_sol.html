@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BAC (SOLVED)</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #1a1a1a;
+            padding: 20px;
+        }
+        header {
+      background-color: #1a1a1a;
+      padding: 20px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 1.8em;
+      font-weight: bold;
+      color: #00ff88; /* green logo */
+    }
+    nav a {
+      color: #e0e0e0;
+      margin: 0 15px;
+      text-decoration: none;
+    }
+
+    nav a:hover {
+      color: #00ff88;
+    }
+
+        .container {
+            background: #28ad3c;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            max-width: 600px;
+            margin: auto;
+        }
+
+        h1 {
+            color: #1a1a1a;
+        }
+
+        .alert {
+            padding: 10px;
+            background: #e9dd34;
+            color: #000000;
+            margin-top: 20px;
+            border-radius: 5px;
+        }
+
+        .button {
+            padding: 10px 20px;
+            background: #1a1a1a;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .button:hover {
+            background: #333;
+        }
+
+        .output {
+            margin-top: 20px;
+            padding: 15px;
+            background: #f9f9f9;
+            border-radius: 5px;
+        }
+
+        input {
+            margin-bottom: 10px;
+            padding: 8px;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        label {
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">HACKWISE</div>
+        <nav>
+          <a href="../index.html">Home</a>
+        </nav>
+      </header>
+    
+    <div class="container">
+        <h1>Broken Access Control</h1>
+
+        <h2>Login</h2>
+        <!-- Simulated login form -->
+        <label for="username">Username:</label>
+        <input type="text" id="username" placeholder="Enter your username" />
+
+        <label for="password">Password:</label>
+        <input type="password" id="password" placeholder="Enter your password" />
+
+        <button class="button" onclick="login()">Login</button>
+
+        <div class="output">
+            <p id="loginMessage"></p>
+        </div>
+
+        <div class="alert">
+            <strong>Security Notice:</strong> This version fixes the broken access control vulnerability.
+            Now, only users with the <strong>admin</strong> role can access the Admin Dashboard.
+        </div>
+
+        <hr>
+
+        <h2>Admin Dashboard</h2>
+        <p>This section should only be accessible to Admins.</p>
+        <button class="button" onclick="accessAdmin()">Access Admin Dashboard</button>
+
+        <div class="output" id="adminMessage"></div>
+    </div>
+
+    <script>
+        let loggedInUser = null;
+
+        // Simulated login function
+        function login() {
+            const username = document.getElementById('username').value.trim();
+            const password = document.getElementById('password').value;
+
+            // Simulated login check (hardcoded users)
+            if (username === 'admin' && password === 'admin123') {
+                loggedInUser = 'admin';
+                document.getElementById('loginMessage').innerText = '✅ Welcome, Admin!';
+            } else if (username === 'user' && password === 'user123') {
+                loggedInUser = 'user';
+                document.getElementById('loginMessage').innerText = '✅ Welcome, User!';
+            } else {
+                loggedInUser = null; // Clear user on failed login
+                document.getElementById('loginMessage').innerText = '❌ Invalid credentials.';
+            }
+        }
+
+        // Fixed access control: Only 'admin' can access dashboard
+        function accessAdmin() {
+            if (loggedInUser === 'admin') {
+                document.getElementById('adminMessage').innerText = '🔐 You have successfully accessed the Admin Dashboard!';
+            } else if (loggedInUser === 'user') {
+                document.getElementById('adminMessage').innerHTML = '<span style="color:red;">⛔ Access Denied: You are not an admin.</span>';
+            } else {
+                document.getElementById('adminMessage').innerText = '🔒 Please log in first.';
+            }
+        }
+    </script>
+</body>
+</html>
